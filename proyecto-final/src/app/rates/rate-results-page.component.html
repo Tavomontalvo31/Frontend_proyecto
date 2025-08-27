@@ -1,0 +1,37 @@
+<div class="header">
+    <div class="logo-title">
+        <img src="assets/images/logo-transparent.png" alt="Logo" class="logo">
+        <div class="title-wrapper">
+            <h5>RAPID RATES</h5>
+            <p><em>The fastest rates in just a click</em></p>
+        </div>
+    </div>
+    <a routerLink="/" class="home-link">Home</a>
+</div>
+
+<div class="login-box">
+    <h3>Rates results</h3>
+    <div *ngIf="quoteResult.length > 0; else noData">
+        <table class="table" border="1" centered>
+            <thead>
+                <tr>
+                    <th>Carrier</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let quote of quoteResult">
+                    <td>{{quote.carrier}}</td>
+                    <td>{{quote.totalRate}}</td>
+                    <td><button class="buttons" (click)="bookCarrier(quote)">Book</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="buttons" routerLink="/rates">Back to form</button>
+    </div>
+
+    <ng-template #noData>
+        <p>No results found. Please return to the form.</p>
+    </ng-template>
+</div>

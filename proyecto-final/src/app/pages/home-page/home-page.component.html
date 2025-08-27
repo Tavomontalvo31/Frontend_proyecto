@@ -1,0 +1,130 @@
+<header>
+    <div class="container">
+        <div>
+            <img src="assets/images/logo-transparent.png" width="50px" alt="logo">
+        </div>
+        <div>
+            <h5>RAPID RATES</h5>
+            <p class="typewriter">
+                <span class="word">The</span>
+                <span class="word">fastest</span>
+                <span class="word">rates</span>
+                <span class="word">in</span>
+                <span class="word">just</span>
+                <span class="word">a</span>
+                <span class="word">click</span>
+                <span class="cursor">|</span>
+            </p>
+        </div>
+    </div>
+</header>
+
+<div class="topnav">
+    <a class="active" href="#home">Home</a>
+    <a routerLink='/rates'>Get rates</a>
+    <a href="#about">About</a>
+    <div class="login">
+        <a (click)="showLogin=true">Login</a>
+        <a routerLink="/register">Register</a>
+    </div>
+</div>
+<div class="modal-backdrop" *ngIf="showLogin" (click)="closeLogin()">
+    <div class="login-modal" (click)="$event.stopPropagation()">
+        <app-login-page (close)="closeLogin()"></app-login-page>
+    </div>
+</div>
+<div class="carousel-container">
+
+    <div class="left-image">
+        <img class="driver" src="assets/images/Driver.jpg" alt="Driver">
+    </div>
+
+
+    <div class="right-carousel">
+        <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <h2 class="Titulo_caroussel">Getting rates fast</h2>
+                    <p class="Parrafo_caroussel">
+                        With just a few simple steps, you can access reliable quotes,
+                        streamline your logistics, and ensure swift delivery every time.
+                        Get started now and experience hassle-free shipping like never before!
+                    </p>
+                </div>
+                <div class="carousel-item">
+                    <h2 class="Titulo_caroussel">Book your loads in a few steps</h2>
+                    <p class="Parrafo_caroussel">
+                        Once you get your rates, you can choose from any of the options,
+                        book your loads and get your documents.
+                    </p>
+                </div>
+                <div class="carousel-item">
+                    <h2 class="Titulo_caroussel">Keep track of your loads</h2>
+                    <p class="Parrafo_caroussel">
+                        You can check the status of your load and know in advance the delivery date.
+                    </p>
+                </div>
+            </div>
+            <button class="custom-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                ‹
+            </button>
+            <button class="custom-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                ›
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="carriers">
+    <div>
+        <img class="carriers" src="assets/images/Carrier-logos.png" alt="carriers " width="200px">
+    </div>
+    <div class="Descripción">
+        <h2>Choose from the largest LTL freight companies</h2>
+        <p>Our portal system gives you access to a wide range of the largest LTL
+            (Less-than-Truckload)
+            companies, allowing you to easily compare and choose the best options for your shipping
+            needs.
+        </p>
+    </div>
+</div>
+<div class="track">
+    <div>
+        <h2>Keep track of your loads</h2>
+        <div>
+            <img class="portal" src="assets/images/Track.png" alt="track">
+        </div>
+        <div>
+            <p>You can effortlessly track your booked loads in real-time and get accurate arrival
+                estimates,
+                ensuring you always know when your shipment will reach its final destination. Stay
+                informed
+                and in control every step of the way.</p>
+        </div>
+    </div>
+</div>
+<footer class="footer">
+    <div class="footer-section">
+        <img class="footer-logo" src="assets/images/logo-transparent.png" alt="Logo">
+    </div>
+    <div class="footer-section">
+        <h4>Contact</h4>
+        <p>📧 rapidrates&#64;gmail.com</p>
+        <p>📞 (300) 545 - 8625</p>
+    </div>
+    <div class="footer-section">
+        <h4>Sign up to get the latest updates</h4>
+        <form class="signup-form">
+            <input type="email" placeholder="Your email" required>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</footer>

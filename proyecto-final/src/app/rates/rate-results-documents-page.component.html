@@ -1,0 +1,120 @@
+<div class="header">
+    <div class="logo-title">
+        <img src="assets/images/logo-transparent.png" alt="Logo" class="logo">
+        <div class="title-wrapper">
+            <h5>RAPID RATES</h5>
+            <p><em>The fastest rates in just a click</em></p>
+        </div>
+    </div>
+    <a routerLink="/" class="home-link">Home</a>
+</div>
+
+<div class="login-box">
+    <h2>BILL OF LADING</h2>
+    <form (submit)="onBol()" #form="ngForm">
+        <h3>Pickup</h3>
+
+        <div class="form-group">
+            <label for="pickupWarehouse">Warehouse name:</label>
+            <input id="pickupWarehouse" type="text" name="pickupWarehouse" [(ngModel)]="bol.pickup.warehouse"
+                required />
+        </div>
+
+        <div class="form-group">
+            <label for="pickupAddress">Address:</label>
+            <input id="pickupAddress" type="text" name="pickupAddress" [(ngModel)]="bol.pickup.address" required />
+        </div>
+
+        <div class="form-group">
+            <label for="shipperName">Shipper's name:</label>
+            <input id="shipperName" type="text" name="shipperName" [(ngModel)]="bol.pickup.shipperName" required />
+        </div>
+
+        <div class="form-group">
+            <label for="shipperContact">Shipper's contact:</label>
+            <input id="shipperContact" type="text" name="shipperContact" [(ngModel)]="bol.pickup.shipperContact"
+                required />
+        </div>
+
+        <h3>Destination</h3>
+
+        <div class="form-group">
+            <label for="destinationWarehouse">Warehouse name:</label>
+            <input id="destinationWarehouse" type="text" name="destinationWarehouse"
+                [(ngModel)]="bol.destination.warehouse" required />
+        </div>
+
+        <div class="form-group">
+            <label for="destinationAddress">Address:</label>
+            <input id="destinationAddress" type="text" name="destinationAddress" [(ngModel)]="bol.destination.address"
+                required />
+        </div>
+
+        <div class="form-group">
+            <label for="consigneeName">Consignee's name:</label>
+            <input id="consigneeName" type="text" name="consigneeName" [(ngModel)]="bol.destination.consigneeName"
+                required />
+        </div>
+
+        <div class="form-group">
+            <label for="consigneeContact">Consignee's contact:</label>
+            <input id="consigneeContact" type="text" name="consigneeContact"
+                [(ngModel)]="bol.destination.consigneeContact" />
+        </div>
+
+        <h3>Items</h3>
+        <div class="table-wrapper">
+            <table class="items-table" border="1">
+                <thead>
+                    <tr>
+                        <th>Handling Unit</th>
+                        <th>Quantity</th>
+                        <th>Weight</th>
+                        <th>Length</th>
+                        <th>Width</th>
+                        <th>Height</th>
+                        <th>Commodity</th>
+                        <th>Class</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <select name="handlingUnit" [(ngModel)]="bol.items.handlingUnit" required>
+                                <option value="Pallet">Pallet</option>
+                                <option value="Skid">Skid</option>
+                                <option value="Box">Boxes</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="number" name="quantity" [(ngModel)]="bol.items.quantity" required />
+                        </td>
+                        <td>
+                            <input type="text" name="weight" [(ngModel)]="bol.items.weight" required />
+                        </td>
+                        <td>
+                            <input type="text" name="length" [(ngModel)]="bol.items.length" required />
+                        </td>
+                        <td>
+                            <input type="text" name="width" [(ngModel)]="bol.items.width" required />
+                        </td>
+                        <td>
+                            <input type="text" name="height" [(ngModel)]="bol.items.height" required />
+                        </td>
+                        <td>
+                            <input type="text" name="commodity" [(ngModel)]="bol.items.commodity" required />
+                        </td>
+                        <td>
+                            <input type="text" name="class" [(ngModel)]="bol.items.freightClass" required />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 1rem;">
+            <button class="buttons" type="submit">Generate BOL</button>
+            <button class="buttons" type="button" routerLink="/rates/results">Back to Results</button>
+        </div>
+    </form>
+</div>

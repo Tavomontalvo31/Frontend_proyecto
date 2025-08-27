@@ -1,0 +1,74 @@
+<div class="header">
+        <div class="logo-title">
+                <img src="assets/images/logo-transparent.png" alt="Logo" class="logo">
+                <div class="title-wrapper">
+                        <h5>RAPID RATES</h5>
+                        <p><em>The fastest rates in just a click</em></p>
+                </div>
+        </div>
+        <a routerLink="/" class="home-link">Home</a>
+</div>
+
+<div class="login-box">
+        <h2>GET YOUR RATES</h2>
+        <form (submit)="onSubmit()" #form="ngForm">
+                <h3>Origin</h3>
+                <div class="form-group">
+                        <label>City <input type="text" name="City" [(ngModel)]="rateQuote.Origin.city" required></label>
+                </div>
+                <div class="form-group">
+                        <label>State or Province <input type="text" name="stateOrProvince"
+                                        [(ngModel)]="rateQuote.Origin.stateOrProvince" required></label>
+                </div>
+                <div class="form-group">
+                        <label>Zip code <input type="number" name="Zipcode" [(ngModel)]="rateQuote.Origin.Zipcode"
+                                        required></label>
+                </div>
+                <h3>Destination</h3>
+                <div class="form-group">
+                        <label>City <input type="text" name="City" [(ngModel)]="rateQuote.Destination.city"
+                                        required></label>
+                </div>
+                <div class="form-group">
+                        <label>State or Province <input type="text" name="stateOrProvince"
+                                        [(ngModel)]="rateQuote.Destination.stateOrProvince" required></label>
+                </div>
+                <div class="form-group">
+                        <label>Zip code <input type="number" name="Zipcode" [(ngModel)]="rateQuote.Destination.Zipcode"
+                                        required></label>
+                </div>
+                <h3>Items</h3>
+                <div class="form-group">
+                        <label>Handling Unit <input type="text" name="Handling_unit"
+                                        [(ngModel)]="rateQuote.Items.Handling_unit" required></label>
+                </div>
+                <div class="form-group">
+                        <label>Quantity <input type="number" name="Quantity" [(ngModel)]="rateQuote.Items.Quantity"
+                                        required></label>
+                </div>
+                <h3>Dimensions</h3>
+                <div class="form-group">
+                        <label>Width <input type="number" name="Width" [(ngModel)]="rateQuote.Items.Dimensions.Width"
+                                        required></label>
+                </div>
+                <div class="form-group">
+                        <label>Height <input type="number" name="Height" [(ngModel)]="rateQuote.Items.Dimensions.Height"
+                                        required></label>
+                </div>
+                <div class="form-group">
+                        <label>Length <input type="number" name="Length" [(ngModel)]="rateQuote.Items.Dimensions.Length"
+                                        required></label>
+                </div>
+                <div class="form-group">
+                        <label>Class <input type="number" name="Class" [(ngModel)]="rateQuote.Items.Dimensions.Class"
+                                        required></label>
+                </div>
+                <div class="form-group">
+                        <label>Weight <input type="number" name="Weight" [(ngModel)]="rateQuote.Items.Dimensions.Weight"
+                                        required></label>
+                </div>
+                <div class="button-group">
+                        <button class="buttons" type="submit">Get your rates</button>
+                </div>
+        </form>
+</div>
